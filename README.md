@@ -1,0 +1,1 @@
+just your ai attendance helper to decrease the time consumed in taking attendance of everyday classes
