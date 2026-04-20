@@ -1,1 +1,9 @@
 .env
+.vscode
+*.pyc
+__pycache__/
+.venv/
+.streamlit/
+dist/
+.tmp
+.reference_repo
