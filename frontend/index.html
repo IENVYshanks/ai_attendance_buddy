@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Attendance Buddy</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">AB</div>
+          <div class="brand-text">
+            <strong>AI Attendance Buddy</strong>
+            <span>Login required</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a data-nav="home" href="/">Home</a>
+          <a data-nav="teachers" data-protected-link="/pages/teachers.html" href="/pages/teachers.html">Teachers</a>
+          <a data-nav="students" data-protected-link="/pages/students.html" href="/pages/students.html">Students</a>
+          <a data-nav="attendance" data-protected-link="/pages/attendance.html" href="/pages/attendance.html">Attendance</a>
+        </nav>
+      </header>
+
+      <section class="hero hero-compact">
+        <article class="hero-panel">
+          <div class="eyebrow">Access</div>
+          <h1>Login to continue.</h1>
+          <div id="auth-banner" class="gateway-banner"></div>
+          <div class="hero-actions">
+            <a class="button primary" data-protected-link="/pages/teachers.html" href="/pages/teachers.html">Teachers</a>
+            <a class="button secondary" data-protected-link="/pages/students.html" href="/pages/students.html">Students</a>
+            <a class="button secondary" data-protected-link="/pages/attendance.html" href="/pages/attendance.html">Attendance</a>
+          </div>
+          <div class="footer-note" id="health-status"></div>
+        </article>
+
+        <aside class="hero-art hero-panel">
+          <div class="auth-shell">
+            <div class="auth-tabs">
+              <button class="auth-tab active" id="show-login" type="button">Login</button>
+              <button class="auth-tab" id="show-signup" type="button">Sign Up</button>
+            </div>
+
+            <form id="home-login-form" class="auth-form">
+              <div class="field">
+                <label for="home-login-username">Username</label>
+                <input id="home-login-username" name="username" placeholder="your username" required />
+              </div>
+              <div class="field">
+                <label for="home-login-password">Password</label>
+                <input id="home-login-password" name="password" type="password" placeholder="Password" required />
+              </div>
+              <button class="primary" type="submit">Login</button>
+              <div id="home-login-status" class="status"></div>
+            </form>
+
+            <form id="home-signup-form" class="auth-form hidden">
+              <div class="field">
+                <label for="home-signup-name">Name</label>
+                <input id="home-signup-name" name="name" placeholder="FULL NAME" required />
+              </div>
+              <div class="field">
+                <label for="home-signup-username">Username</label>
+                <input id="home-signup-username" name="username" placeholder="username" required />
+              </div>
+              <div class="field">
+                <label for="home-signup-password">Password</label>
+                <input id="home-signup-password" name="password" type="password" placeholder="Password" required />
+              </div>
+              <button class="sun" type="submit">Create account</button>
+              <div id="home-signup-status" class="status"></div>
+            </form>
+
+            <div class="floating-note" id="session-chip"></div>
+          </div>
+
+          <div class="stack compact-stack">
+            <div class="subject-card" id="api-snapshot"></div>
+            <div class="subject-card" id="teacher-snapshot"></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <script type="module" src="/assets/home.js"></script>
+  </body>
+</html>

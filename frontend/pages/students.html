@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Workspace</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">AB</div>
+          <div class="brand-text">
+            <strong>Student Workspace</strong>
+            <span>Students</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a data-nav="home" href="/">Overview</a>
+          <a data-nav="teachers" href="/pages/teachers.html">Teachers</a>
+          <a data-nav="students" href="/pages/students.html">Students</a>
+          <a data-nav="attendance" href="/pages/attendance.html">Attendance</a>
+        </nav>
+      </header>
+
+      <section class="section-title">
+        <div>
+          <h2>Student Profile Studio</h2>
+        </div>
+        <button id="student-clear-session" class="secondary">Clear active student</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat">
+          <div class="label">Registered Students</div>
+          <div class="value" id="student-stat-total">0</div>
+        </article>
+        <article class="stat">
+          <div class="label">Enrolled Subjects</div>
+          <div class="value" id="student-stat-subjects">0</div>
+        </article>
+        <article class="stat">
+          <div class="label">Attendance Logs</div>
+          <div class="value" id="student-stat-attendance">0</div>
+        </article>
+        <article class="stat">
+          <div class="label">Present Marks</div>
+          <div class="value" id="student-stat-present">0</div>
+        </article>
+      </section>
+
+      <section class="page-grid">
+        <div class="stack">
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Create</div>
+              <h3>Create a student record</h3>
+            </header>
+            <form id="student-create-form" class="form-grid">
+              <div class="field full">
+                <label for="student-name">Student name</label>
+                <input id="student-name" name="name" placeholder="Riya Sharma" required />
+              </div>
+              <div class="field full">
+                <button class="primary" type="submit">Create student</button>
+              </div>
+            </form>
+            <div id="student-create-status" class="status"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Face</div>
+              <h3>Create from image</h3>
+            </header>
+            <form id="student-face-form" class="form-grid">
+              <div class="field">
+                <label for="face-name">Student name</label>
+                <input id="face-name" name="name" placeholder="Riya Sharma" required />
+              </div>
+              <div class="field">
+                <label for="face-image">Face image</label>
+                <input id="face-image" name="image" type="file" accept="image/*" required />
+              </div>
+              <div class="field full">
+                <button class="sun" type="submit">Register with face image</button>
+              </div>
+            </form>
+            <div id="student-face-status" class="status"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Select</div>
+              <h3>Current student</h3>
+            </header>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="student-select">Saved student</label>
+                <select id="student-select"></select>
+              </div>
+              <div class="field full">
+                <button id="student-load-profile" class="secondary" type="button">Load selected profile</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Enroll</div>
+              <h3>Join subject</h3>
+            </header>
+            <form id="student-enroll-form" class="form-grid">
+              <div class="field full">
+                <label for="subject-code-join">Subject code</label>
+                <input id="subject-code-join" name="subject_code" placeholder="CS101" required />
+              </div>
+              <div class="field full">
+                <button class="primary" type="submit">Enroll current student</button>
+              </div>
+            </form>
+            <div id="student-enroll-status" class="status"></div>
+          </article>
+        </div>
+
+        <div class="stack">
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Profiles</div>
+              <h3>All students</h3>
+            </header>
+            <div id="students-list" class="grid-2"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Profile</div>
+              <h3>Current student</h3>
+            </header>
+            <div id="student-profile"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Subjects</div>
+              <h3>Enrolled subjects</h3>
+            </header>
+            <div id="student-subjects" class="grid-2"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Attendance</div>
+              <h3>Attendance history</h3>
+            </header>
+            <div id="student-attendance"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/assets/students.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Scanner</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">AB</div>
+          <div class="brand-text">
+            <strong>Attendance Scanner</strong>
+            <span>Attendance</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a data-nav="home" href="/">Overview</a>
+          <a data-nav="teachers" href="/pages/teachers.html">Teachers</a>
+          <a data-nav="students" href="/pages/students.html">Students</a>
+          <a data-nav="attendance" href="/pages/attendance.html">Attendance</a>
+        </nav>
+      </header>
+
+      <section class="section-title">
+        <div>
+          <h2>Attendance Review Desk</h2>
+        </div>
+        <div class="stack" style="justify-items:end">
+          <div id="teacher-context"></div>
+          <div class="muted">Opened at <span id="attendance-now"></span></div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat">
+          <div class="label">Faces Detected</div>
+          <div class="value" id="attendance-stat-faces">0</div>
+        </article>
+        <article class="stat">
+          <div class="label">Matched Students</div>
+          <div class="value" id="attendance-stat-matches">0</div>
+        </article>
+        <article class="stat">
+          <div class="label">Present</div>
+          <div class="value" id="attendance-stat-present">0</div>
+        </article>
+        <article class="stat">
+          <div class="label">Absent</div>
+          <div class="value" id="attendance-stat-absent">0</div>
+        </article>
+      </section>
+
+      <section class="page-grid">
+        <div class="stack">
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Subject</div>
+              <h3>Load by code</h3>
+            </header>
+            <form id="attendance-subject-lookup" class="form-grid">
+              <div class="field full">
+                <label for="attendance-subject-code">Subject code</label>
+                <input id="attendance-subject-code" name="subject_code" placeholder="CS101" required />
+              </div>
+              <div class="field full">
+                <button class="primary" type="submit">Load subject</button>
+              </div>
+            </form>
+            <div id="attendance-subject-status" class="status"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Scan</div>
+              <h3>Predict attendance</h3>
+            </header>
+            <form id="attendance-predict-form" class="form-grid">
+              <div class="field full">
+                <label for="attendance-image">Classroom image</label>
+                <input id="attendance-image" name="image" type="file" accept="image/*" required />
+              </div>
+              <div class="field full">
+                <button class="sun" type="submit">Run attendance prediction</button>
+              </div>
+            </form>
+            <div id="attendance-predict-status" class="status"></div>
+            <div class="action-row">
+              <button id="attendance-save-button" class="primary" type="button">Save predicted attendance</button>
+            </div>
+            <div id="attendance-save-status" class="status"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Check</div>
+              <h3>Recognize face</h3>
+            </header>
+            <form id="recognize-form" class="form-grid">
+              <div class="field full">
+                <label for="recognize-image">Student image</label>
+                <input id="recognize-image" name="image" type="file" accept="image/*" required />
+              </div>
+              <div class="field full">
+                <button class="secondary" type="submit">Recognize student</button>
+              </div>
+            </form>
+            <div id="recognize-status" class="status"></div>
+            <div id="recognition-results" class="grid-2"></div>
+          </article>
+        </div>
+
+        <div class="stack">
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Loaded</div>
+              <h3>Subject</h3>
+            </header>
+            <div id="attendance-subject-summary"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Students</div>
+              <h3>Roster</h3>
+            </header>
+            <div id="attendance-enrolled-grid" class="grid-2"></div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div class="eyebrow">Results</div>
+              <h3>Review</h3>
+            </header>
+            <div id="attendance-results-table"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/assets/attendance.js"></script>
+  </body>
+</html>
