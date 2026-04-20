@@ -1,13 +1,10 @@
 #utilites
 numpy
-pandas
 scikit-learn
 dlib
 git+https://github.com/ageitgey/face_recognition_models
 setuptools<70.0.0
-supabase
 bcrypt
-segno
 pillow
 sqlalchemy
 psycopg2-binary

@@ -7,3 +7,4 @@ __pycache__/
 dist/
 .tmp
 .reference_repo
+frontend/node_modules/
